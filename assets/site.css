@@ -136,6 +136,28 @@ header.nav.scrolled { border-color: var(--line); }
 .buy-row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .buy-row .btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
+/* books */
+.books { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 36px; }
+.bk { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform .35s, border-color .3s; }
+.bk:hover { transform: translateY(-6px); border-color: var(--line-strong); }
+.bk-cover { display: block; background: #0E0E10; padding: 22px 26px 0; }
+.bk-cover img { width: 100%; border-radius: 6px 6px 0 0; box-shadow: 0 -6px 30px rgba(255,181,71,.12); }
+.bk-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.bk-meta { font: 600 .72rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.bk h3 { font-size: 1.12rem; line-height: 1.2; }
+.bk p { color: var(--muted); font-size: .9rem; }
+.bk-buy { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 14px; flex-wrap: wrap; }
+.bk-buy .btn { padding: 9px 14px; font-size: .85rem; }
+.bk-price { font: 800 1.35rem var(--display); margin-right: auto; }
+.shelf + .shelf { margin-top: 70px; }
+.shelf h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+.shelf .lead { margin-top: 8px; }
+.jump { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+.jump a { text-decoration: none; }
+@media (max-width: 1060px) { .books { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .books { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .books { grid-template-columns: 1fr; } .bk-cover { padding: 22px 60px 0; } }
+
 /* about */
 .about { display: grid; grid-template-columns: auto 1fr; gap: 50px; align-items: center; }
 .about .badge { width: 200px; height: 200px; border-radius: 40px; background: var(--card); border: 1px solid var(--line); display: grid; place-items: center; }
