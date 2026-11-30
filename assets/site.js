@@ -4,9 +4,8 @@
   const setTheme = (t, save) => { root.dataset.theme = t; if (metaTheme) metaTheme.content = t === 'light' ? '#FBF7F1' : '#0E0E10';
     if (themeBtn) themeBtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
     if (save) { try { localStorage.setItem('cwo-theme', t); } catch (e) {} } };
-  setTheme(root.dataset.theme || 'dark', false);
+  setTheme(root.dataset.theme || 'light', false);
   if (themeBtn) themeBtn.onclick = () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light', true);
-  matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => { let saved; try { saved = localStorage.getItem('cwo-theme'); } catch (_) {} if (!saved) setTheme(e.matches ? 'light' : 'dark', false); });
 
   const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
   const nav = document.getElementById('nav'), burger = document.getElementById('burger');

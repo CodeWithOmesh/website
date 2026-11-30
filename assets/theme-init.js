@@ -1,6 +1,5 @@
-// Apply the saved or device theme before the page paints (shared by every page on codewithomesh.com)
+// Apply the visitor's saved theme before the page paints. Light is the default look.
 (function () {
   var t; try { t = localStorage.getItem('cwo-theme'); } catch (e) {}
-  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  document.documentElement.dataset.theme = t;
+  document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
 })();
