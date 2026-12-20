@@ -12,3 +12,7 @@ Add a line to the `templates` list near the bottom of `index.html`, then add its
 ```js
 ['maison-lune', 'salon', 'Maison Lune', 'Salon & spa'],   // [Gumroad URL ending, demo folder, name, type]
 ```
+
+## After editing CSS or JS
+Run `python3 scripts/version-assets.py`. It adds a version tag to the stylesheet and script links
+(`site.css?v=…`) on every page, so visitors' browsers load the new files instead of an old cached copy.
