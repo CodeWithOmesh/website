@@ -26,7 +26,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Code with Omesh","url":"https://codewithomesh.com/","logo":"https://codewithomesh.com/assets/apple-touch-icon-180.png","image":"https://codewithomesh.com/assets/og-image.png","email":"codewithomesh@gmail.com","telephone":"+94707002554","description":"Websites for small businesses, with WhatsApp bookings and orders.","sameAs":["https://www.facebook.com/CodeWithOmesh","https://www.youtube.com/@CodeWithOmesh","https://github.com/CodeWithOmesh"]}
 </script>
-<link rel="stylesheet" href="/assets/site.css?v=6029cd6c">
+<link rel="stylesheet" href="/assets/site.css?v=b77c9737">
 </head>
 <body>
 
@@ -181,15 +181,52 @@
 <section class="cta" id="contact">
   <div class="wrap">
     <div class="cta-box">
-      <div><h2>Ready to get your business online?</h2><p>Tell me a little about your business. I'll reply with ideas and a clear quote.</p></div>
-      <div class="actions">
-        <a class="btn dark" href="https://wa.me/94707002554?text=Hi%20Omesh!%20I'd%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.9 10.2 5.3 16 5.3s10.5 4.6 10.5 10.4S21.8 26.2 16 26.2z"/></svg>WhatsApp 070 700 2554</a>
-        <a class="btn ghost" href="mailto:codewithomesh@gmail.com">✉ codewithomesh@gmail.com</a>
+      <div class="cta-text">
+        <h2>Ready to get your business online?</h2>
+        <p>Tell me a little about your business. I'll reply with ideas and a clear quote, usually within a day.</p>
+        <div class="actions">
+          <a class="btn dark" href="https://wa.me/94707002554?text=Hi%20Omesh!%20I'd%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.9 10.2 5.3 16 5.3s10.5 4.6 10.5 10.4S21.8 26.2 16 26.2z"/></svg>WhatsApp 070 700 2554</a>
+          <a class="btn ghost" href="mailto:codewithomesh@gmail.com">✉ codewithomesh@gmail.com</a>
+        </div>
       </div>
+      <form class="enquiry" name="enquiry" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_site">
+        <input type="hidden" name="form-name" value="enquiry">
+        <p class="hp"><label>Leave this empty <input name="company_site" tabindex="-1" autocomplete="off"></label></p>
+        <h3>Send a quick message</h3>
+        <div class="row2">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Business name<input name="business" autocomplete="organization" placeholder="e.g. Green Leaf Café"></label>
+        </div>
+        <label>WhatsApp number or email<input name="contact" required placeholder="So I can reply to you"></label>
+        <label>What do you need?
+          <select name="need">
+            <option>A new website</option>
+            <option>Redesign my current website</option>
+            <option>Online orders or bookings</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label><span class="lt">Tell me a little more <em>(optional)</em></span><textarea name="message" rows="3" placeholder="What does your business do? Any websites you like?"></textarea></label>
+        <button class="btn dark" type="submit">Send message →</button>
+        <p class="enq-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
 </main>
+<script>
+(function () {
+  var f = document.querySelector("form.enquiry"); if (!f || !window.fetch) return;
+  var out = f.querySelector(".enq-status"), btn = f.querySelector("button");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault(); btn.disabled = true; out.className = "enq-status"; out.textContent = "Sending…";
+    fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(f)).toString() })
+      .then(function (r) { if (!r.ok) throw r; f.classList.add("sent"); f.innerHTML = '<div class="enq-done"><span>✓</span><h3>Thanks, message sent!</h3><p>I\'ll get back to you soon, usually within a day. For anything urgent, WhatsApp 070 700 2554.</p></div>'; })
+      .catch(function () { btn.disabled = false; out.className = "enq-status err"; out.textContent = "Sorry, that didn't send. Please try again or message me on WhatsApp."; });
+  });
+})();
+</script>
+
 
 <!-- x:footer -->
 <footer>
