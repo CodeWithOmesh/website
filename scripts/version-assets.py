@@ -7,7 +7,7 @@ import hashlib, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ["site.css", "site.js", "theme-init.js"]
-PAGES = ["index.html", "tools/index.html", "books/index.html"]
+PAGES = ["index.html", "tools/index.html", "books/index.html", "thanks/index.html", "404.html"]
 
 hashes = {f: hashlib.sha1((ROOT / "assets" / f).read_bytes()).hexdigest()[:8] for f in ASSETS}
 for page in PAGES:
